@@ -1,0 +1,213 @@
+/* Services Page - UNIQUE NAMES */
+.services-page-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8f5e8 0%, #f0f9f0 100%);
+}
+
+.services-hero-wrapper {
+  padding: 120px 2rem 6rem;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
+}
+
+.hero-services-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero-services-content {
+  max-width: 700px;
+}
+
+.hero-services-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, white 0%, #f0fdf4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin: 0 0 1.5rem 0;
+}
+
+.hero-services-gradient {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-services-subtitle {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 600px;
+}
+
+.services-grid-area {
+  padding: 4rem 2rem 8rem;
+}
+
+.services-main-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* 2 Cards Per Row - PERFECT */
+.services-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* PERFECT CARD ALIGNMENT */
+.service-detailed-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 2.5rem;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-detailed-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #22c55e, #16a34a, #22c55e);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 200% 0; }
+  50% { background-position: 0 0; }
+}
+
+.service-detailed-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 25px 70px rgba(34, 197, 94, 0.2);
+}
+
+/* PERFECT HEADER ALIGNMENT */
+.service-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.service-icon-circle {
+  font-size: 2rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.service-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+}
+
+/* PERFECT DESCRIPTION */
+.service-description {
+  color: #4b5563;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  flex-grow: 1;
+}
+
+/* PERFECT BULLET ALIGNMENT */
+.service-features {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+}
+
+.service-features li {
+  position: relative;
+  padding: 0.25rem 0 0.25rem 2.2rem;
+  margin-bottom: 0.25rem;
+  color: #374151;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.service-features li::before {
+  content: '○';
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  color: #22c55e;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .services-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-grid-area {
+    padding: 3rem 1rem 6rem;
+  }
+  
+  .services-grid-layout {
+    gap: 1.5rem;
+  }
+  
+  .service-detailed-card {
+    padding: 2rem;
+  }
+  
+  .service-icon-circle {
+    font-size: 1.75rem;
+    width: 48px;
+    height: 48px;
+  }
+  
+  .service-title {
+    font-size: 1.5rem;
+  }
+  
+  .service-features li {
+    padding-left: 2rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-hero-wrapper {
+    padding: 100px 1rem 4rem;
+  }
+}

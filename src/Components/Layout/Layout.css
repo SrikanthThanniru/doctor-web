@@ -1,0 +1,25 @@
+/* PERFECT LAYOUT - NO OVERFLOW */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1 1 auto;  /* GROW + SHRINK + AUTO BASE */
+}
+
+footer {
+  flex-shrink: 0; /* Footer never shrinks */
+  margin-top: auto; /* Pushes to bottom */
+}

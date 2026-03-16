@@ -1,0 +1,664 @@
+.booking-page {
+    background: linear-gradient(180deg, #e8f5e8 0%, #f0f9f0 100%);
+    min-height: 100vh;
+}
+
+.booking-hero {
+    padding: 120px 2rem 4rem;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
+}
+
+.booking-hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.booking-hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, white 0%, #f0fdf4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+}
+
+.booking-main {
+    padding: 4rem 2rem;
+}
+
+.booking-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+/* LEFT SIDE - Selection Cards */
+.booking-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.booking-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.booking-card h3 {
+    color: #1f2937;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* DOCTOR GRID */
+/* DOCTOR CARDS - PIXEL PERFECT */
+.doctor-card {
+    padding: 2rem;
+}
+
+.doctors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.doctor-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.doctor-item:hover {
+    border-color: rgba(34, 197, 94, 0.5);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.doctor-item.active {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.1);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+}
+
+.doctor-avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.doctor-avatar img {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+.check-icon {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 24px;
+    height: 24px;
+    background: #22c55e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border: 2px solid white;
+}
+
+.doctor-info {
+    flex: 1;
+}
+
+.doctor-info h4 {
+    color: #1f2937;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.3;
+}
+
+.doctor-title {
+    color: #6b7280;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0 0 0.25rem 0;
+}
+
+.doctor-rating {
+    color: #22c55e;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+
+
+
+/* DATE GRID */
+/* CALENDAR DATE PICKER */
+.datetime-card {
+    padding: 1.5rem;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    padding: 0.25rem 0;
+    /* Smaller padding */
+    font-size: 0.7rem;
+}
+
+.nav-btn {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #374151;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #16a34a;
+}
+
+.month-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.calendar-weekdays span {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-weight: 600;
+    padding: 0.5rem 0;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.125rem !important;
+    /* TINY gaps */
+    margin-bottom: 0rem;
+}
+
+.datetime-card > *:not(:last-child) {
+    margin-bottom: 0 !important;
+}
+
+.booking-card {
+    padding: 1rem !important; /* Uniform tight padding */
+}
+
+.date-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 700;
+    color: #374151;
+    font-size: 0.95rem;
+    margin: 0 !important;
+    padding: 0.2rem !important; /* Tiny */
+    min-height: 2rem !important; /* Perfect square */
+}
+
+.date-cell:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+    padding: 0.5rem;
+    /* Smaller padding */
+    font-size: 0.85rem;
+    /* Smaller numbers */
+    font-weight: 600;
+}
+
+.date-cell.active {
+    border-color: #22c55e;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+}
+
+.date-cell.empty {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+}
+
+.date-cell.empty:hover {
+    background: transparent;
+    transform: none;
+}
+
+/* TIME SECTION */
+.time-section {
+    margin-top: 0.5rem !important; /* Close to calendar */
+    padding-top: 0.5rem !important;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.time-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.time-header span {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.time-range {
+    background: rgba(34, 197, 94, 0.15);
+    color: #16a34a;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.time-grid {
+    display: grid;
+     grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem !important;
+}
+
+.time-item {
+    padding: 0.75rem 0.25rem; /* Compact */
+  font-size: 0.85rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    text-align: center;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.time-item:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.time-item.active {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.15);
+    color: #16a34a;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+/* Slot picker styles */
+.slot-picker {
+  margin-top: 6px;
+}
+.slot-picker h4 {
+  margin: 0 0 8px 0;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.slot-picker ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+.slot-picker li button {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: white;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  color: #0f172a;
+  transition: all 0.18s ease;
+}
+.slot-picker li button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16,24,40,0.06);
+}
+.slot-picker li button.selected {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+  border-color: #16a34a;
+}
+
+/* Make slot picker responsive */
+@media (max-width: 768px) {
+  .slot-picker ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-grid {
+    gap: 0.2rem !important;
+  }
+  
+  .time-grid {
+    gap: 0.4rem !important;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.period-toggle {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.period-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.period-btn.active,
+.period-btn:hover {
+    background: #22c55e;
+    color: white;
+    border-color: #22c55e;
+}
+
+
+
+
+
+
+
+
+/* TIME GRID */
+
+
+
+
+
+
+/* RIGHT SIDE - Patient + Summary */
+.booking-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* PATIENT CARD */
+.patient-card {
+    padding: 2rem;
+}
+
+.card-header {
+    margin-bottom: 1.5rem;
+}
+
+.card-header h3 {
+    color: #1f2937;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.form-field {
+    margin-bottom: 1.25rem;
+}
+
+.form-field label {
+    display: block;
+    color: #374151;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 1rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-field input:focus {
+    outline: none;
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+/* SUMMARY CARD */
+.summary-card .summary-doctor {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+}
+
+.summary-doctor img {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.summary-doctor h4 {
+    color: #1f2937;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+}
+
+.summary-doctor p {
+    color: #22c55e;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.summary-date {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(34, 197, 94, 0.15);
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+}
+
+.date-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.date-circle {
+    width: 36px;
+    height: 36px;
+    background: #22c55e;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.time-info {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+.confirm-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    border: none;
+    padding: 1.25rem;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.confirm-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(34, 197, 94, 0.4);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .booking-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .booking-main {
+        padding: 2rem 1rem;
+    }
+
+    .doctors-grid,
+    .date-grid,
+    .time-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .booking-card {
+        padding: 1.75rem;
+    }
+}
+
+/* SUMMARY CARD - EXACT MATCH */
+.summary-card {
+    padding: 2rem;
+}
+
+.summary-card .card-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.75rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0;
+}
+
+.summary-label {
+    font-size: 0.95rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.summary-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.summary-value:last-child {
+    color: #16a34a;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.confirm-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    border: none;
+    padding: 1.25rem;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.confirm-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(34, 197, 94, 0.4);
+}
+
+.date-cell.past-date {
+    color: #9ca3af !important;
+    opacity: 0.5;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    /* 🚀 BLOCKS ALL CLICKS */
+}
+
+.date-cell.past-date:hover {
+    transform: none !important;
+    background: rgba(148, 163, 184, 0.2) !important;
+}
